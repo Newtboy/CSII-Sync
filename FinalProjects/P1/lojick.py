@@ -166,7 +166,7 @@ class Lojick(QMainWindow, Ui_MainWindow): # {
 			case 2:
 				link += "muffintime.mp4"
 			case 3:
-				link += "scat.mp4"
+				link += "splode.mp4"
 			case 4:
 				link += "kg.mp4"
 			case 5:
