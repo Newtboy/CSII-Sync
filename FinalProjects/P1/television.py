@@ -24,6 +24,10 @@ class Television: # {
 		# }
 		self.__muted = not self.__muted
 
+	def isMuted(self) -> bool:
+		"""Tells external program if it's muted"""
+		return self.__muted;
+
 	def channel_up(self) -> None: # {
 		"""Increase the channel, wrapping to the minimum if necessary."""
 		if (not self.__status): # {

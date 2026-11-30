@@ -50,6 +50,7 @@ class Lojick(QMainWindow, Ui_MainWindow): # {
 		self.volumeUp.clicked.connect(self.volume_up)
 		self.volumeDown.clicked.connect(self.volume_down)
 		self.powerButton.clicked.connect(self.power)
+		self.buttonMute.clicked.connect(self.mute)
 
 		self.tv = Television()
 
@@ -103,6 +104,10 @@ class Lojick(QMainWindow, Ui_MainWindow): # {
 		self.tv.set_channel(9)
 		self.playChannel()
 
+	def mute(self):
+		self.tv.mute()
+		self.__updateVolume()
+
 	def channel_up(self) -> None:
 		"""Increase the channel and update video playback"""
 		self.tv.channel_up()
@@ -126,7 +131,7 @@ class Lojick(QMainWindow, Ui_MainWindow): # {
 	def __updateVolume(self) -> None:
 		"""Synchronize the media player's volume with the television"""
 		self.audioOutput.setVolume(
-			self.tv.getVolume() / Television.MAX_VOLUME
+			0.0 if self.tv.isMuted() else (self.tv.getVolume() / Television.MAX_VOLUME)
 		)
 
 	def power(self) -> None:
